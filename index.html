@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHAMP CREW — Currently in post</title>
+<meta name="description" content="Commercial-quality ad films for social media. Our new site is in the edit.">
+<meta property="og:title" content="CHAMP CREW — Currently in post">
+<meta property="og:description" content="Commercial-quality ad films for social media. The new site premieres soon.">
+<style>
+@font-face{font-family:"IT";src:url(fonts/inter-tight-latin-300-normal.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"IT";src:url(fonts/inter-tight-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IT";src:url(fonts/inter-tight-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IT";src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#fff;color:#000;font-family:"IT",system-ui,sans-serif;min-height:100svh;display:flex;flex-direction:column;padding:clamp(20px,4vw,48px)}
+header{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:500}
+header a{color:#000;text-decoration:none;border-bottom:1px solid #000}
+.logo{font-weight:600;letter-spacing:-.02em;font-size:18px}
+main{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:8vh 0 5vh}
+h1{font-weight:600;font-size:clamp(54px,11.5vw,184px);line-height:.9;letter-spacing:-.045em;max-width:12ch}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-top:clamp(28px,4vw,48px)}
+p{font-size:clamp(17px,1.6vw,21px);line-height:1.45;font-weight:400;color:#555;max-width:30rem}
+p b{color:#000;font-weight:500}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{font-size:15px;font-weight:500;text-decoration:none;padding:14px 22px;border-radius:999px;border:1px solid #000;color:#000;transition:background .2s,color .2s}
+.links a.primary{background:#000;color:#fff}
+.links a:hover,.links a:focus-visible{background:#000;color:#fff;outline:none}
+.links a.primary:hover,.links a.primary:focus-visible{background:#333}
+footer{border-top:1px solid #e5e5e5;padding-top:16px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#777;font-variant-numeric:tabular-nums;gap:16px}
+.rec{display:flex;align-items:center;gap:8px;color:#000}
+.rec i{width:8px;height:8px;border-radius:50%;background:#e5372b;animation:b 1.2s steps(2) infinite}
+@keyframes b{50%{opacity:.2}}
+.bar{flex:1;height:2px;background:#eee;position:relative;overflow:hidden;max-width:420px}
+.bar::after{content:"";position:absolute;inset:0;width:78%;background:#000;transform-origin:left;animation:r 3.2s cubic-bezier(.6,0,.2,1) both}
+@keyframes r{from{transform:scaleX(0)}}
+#cam{position:absolute;right:2vw;top:4vh;width:min(54vw,900px);height:auto;aspect-ratio:4/3;object-fit:contain;mix-blend-mode:multiply;pointer-events:none;z-index:0;animation:in 1.4s ease-out both}
+@keyframes in{from{opacity:0;transform:translateY(20px)}}
+header,main,footer{position:relative;z-index:1}
+@media (max-width:600px){.bar{display:none}#cam{width:100vw;right:0;top:9vh}}
+@media (prefers-reduced-motion:reduce){.rec i,.bar::after{animation:none}}
+</style>
+</head>
+<body>
+<video id="cam" src="camera.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+<header>
+  <div class="logo">CHAMP CREW</div>
+  <a href="https://instagram.com/christopherscanvas" data-goatcounter-click="click-instagram-top">Instagram</a>
+</header>
+<main>
+  <h1>Currently in post.</h1>
+  <div class="row">
+    <p><b>Our new site is in the edit.</b> Commercial-quality ad films for social media, shot for the small screen like it's the big one. Premiering soon.</p>
+    <div class="links">
+      <a class="primary" href="https://instagram.com/christopherscanvas" data-goatcounter-click="click-instagram">See our work</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="rec"><i></i>Final cut in progress</div>
+  <div class="bar" aria-hidden="true"></div>
+  <span id="tc">00:00:00:00</span>
+</footer>
+<script>
+(function(){var t=document.getElementById("tc"),s=performance.now(),p=function(n){return(n<10?"0":"")+n};
+function f(){var e=(performance.now()-s)/1000,fr=Math.floor(e*25)%25,sec=Math.floor(e)%60,m=Math.floor(e/60)%60,h=Math.floor(e/3600);t.textContent=p(h)+":"+p(m)+":"+p(sec)+":"+p(fr);requestAnimationFrame(f)}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)f()})();
+</script>
+<script data-goatcounter="https://champcrew.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
