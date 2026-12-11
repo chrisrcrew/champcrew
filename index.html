@@ -35,10 +35,10 @@ footer{border-top:1px solid #e5e5e5;padding-top:16px;display:flex;justify-conten
 .bar{flex:1;height:2px;background:#eee;position:relative;overflow:hidden;max-width:420px}
 .bar::after{content:"";position:absolute;inset:0;width:78%;background:#000;transform-origin:left;animation:r 3.2s cubic-bezier(.6,0,.2,1) both}
 @keyframes r{from{transform:scaleX(0)}}
-#cam{position:absolute;right:3vw;top:3vh;width:min(44vw,700px);max-height:52vh;height:auto;aspect-ratio:4/3;object-fit:contain;mix-blend-mode:multiply;pointer-events:none;z-index:0;animation:in 1.4s ease-out both}
+#cam{position:absolute;right:3vw;top:3vh;width:min(44vw,700px);max-height:52vh;height:auto;aspect-ratio:4/3;object-fit:contain;mix-blend-mode:multiply;cursor:grab;touch-action:pan-y;z-index:0;animation:in 1.4s ease-out both}
 @keyframes in{from{opacity:0;transform:translateY(20px)}}
-header,main,footer{position:relative;z-index:1}
-@media (max-width:600px){.bar{display:none}#cam{width:100vw;right:0;top:9vh}}
+header,main,footer{position:relative;z-index:1;pointer-events:none}header a,main a,footer a{pointer-events:auto}
+@media (max-width:600px){.bar{display:none}header{order:0}#cam{order:1;position:relative;top:auto;right:auto;width:100%;max-height:none;margin:4vh 0 0}main{order:2;padding-top:3vh}footer{order:3}}
 @media (prefers-reduced-motion:reduce){.rec i,.bar::after{animation:none}}
 </style>
 </head>
@@ -68,14 +68,30 @@ function f(){var e=(performance.now()-s)/1000,fr=Math.floor(e*25)%25,sec=Math.fl
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)f()})();
 </script>
 <script>
-(function(){var N=268,FPS=60,cv=document.getElementById("cam"),cx=cv.getContext("2d"),imgs=new Array(N),ready=0,
-reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+(function(){
+var N=268,FPS=60,L=2*(N-1),cv=document.getElementById("cam"),cx=cv.getContext("2d"),imgs=[],loaded=0;
+var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 function src(i){return "seq/f"+String(i+1).padStart(3,"0")+".webp"}
-function draw(i){var im=imgs[i];if(im&&im.complete&&im.naturalWidth){cx.fillStyle="#fff";cx.fillRect(0,0,1600,1200);cx.drawImage(im,0,0)}}
-var first=new Image();first.onload=function(){imgs[0]=first;draw(0);if(!reduce)loadRest()};first.src=src(0);
-function loadRest(){for(var i=1;i<N;i++)(function(i){var im=new Image();im.decoding="async";im.onload=function(){imgs[i]=im;if(++ready===N-1)play()};im.src=src(i)})(i)}
-function play(){var t0=performance.now(),L=2*(N-1);
-(function tick(now){var k=Math.floor((now-t0)/1000*FPS)%L,i=k<N?k:L-k;draw(i);requestAnimationFrame(tick)})(t0)}
+function near(i){for(var d=0;d<N;d++){if(imgs[i-d])return imgs[i-d];if(imgs[i+d])return imgs[i+d]}return null}
+function draw(i){var im=near(i);if(im){cx.fillStyle="#fff";cx.fillRect(0,0,1600,1200);cx.drawImage(im,0,0,1600,1200)}}
+function load(i){var im=new Image();im.onload=function(){imgs[i]=im;loaded++;if(i===0)draw(0)};im.onerror=function(){loaded++};im.src=src(i)}
+load(0);for(var i=1;i<N;i++)load(i);
+/* position along the ping-pong loop, in frames */
+var pos=0,last=performance.now(),holdUntil=0,started=false;
+function idx(p){p=((Math.round(p)%L)+L)%L;return p<N?p:L-p}
+function tick(now){var dt=now-last;last=now;
+ if(!started&&(loaded>=N||now>4000))started=true;
+ if(started&&!reduce&&now>holdUntil)pos+=dt/1000*FPS;
+ draw(idx(pos));requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+/* interaction: drag / swipe sideways, or mouse wheel over the camera */
+function hold(){holdUntil=performance.now()+2500}
+var dragging=false,x0=0,p0=0;
+cv.addEventListener("pointerdown",function(e){dragging=true;x0=e.clientX;p0=pos;hold();cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",function(e){if(!dragging)return;pos=p0-(e.clientX-x0)*(N/cv.clientWidth)*1.2;hold()});
+function up(){dragging=false;hold()}
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+cv.addEventListener("wheel",function(e){e.preventDefault();pos+=(e.deltaY+e.deltaX)*0.25;hold()},{passive:false});
 })();
 </script>
 <script data-goatcounter="https://champcrew.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
