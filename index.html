@@ -35,7 +35,7 @@ footer{border-top:1px solid #e5e5e5;padding-top:16px;display:flex;justify-conten
 .bar{flex:1;height:2px;background:#eee;position:relative;overflow:hidden;max-width:420px}
 .bar::after{content:"";position:absolute;inset:0;width:78%;background:#000;transform-origin:left;animation:r 3.2s cubic-bezier(.6,0,.2,1) both}
 @keyframes r{from{transform:scaleX(0)}}
-#cam{position:absolute;right:2vw;top:4vh;width:min(54vw,900px);height:auto;aspect-ratio:4/3;object-fit:contain;mix-blend-mode:multiply;pointer-events:none;z-index:0;animation:in 1.4s ease-out both}
+#cam{position:absolute;right:3vw;top:3vh;width:min(44vw,700px);max-height:52vh;height:auto;aspect-ratio:4/3;object-fit:contain;mix-blend-mode:multiply;pointer-events:none;z-index:0;animation:in 1.4s ease-out both}
 @keyframes in{from{opacity:0;transform:translateY(20px)}}
 header,main,footer{position:relative;z-index:1}
 @media (max-width:600px){.bar{display:none}#cam{width:100vw;right:0;top:9vh}}
@@ -43,7 +43,7 @@ header,main,footer{position:relative;z-index:1}
 </style>
 </head>
 <body>
-<video id="cam" src="camera.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+<canvas id="cam" width="1600" height="1200" aria-hidden="true"></canvas>
 <header>
   <div class="logo">CHAMP CREW</div>
   <a href="https://wa.me/919444999316?text=Hi%20CHAMP%20CREW%2C%20I%20saw%20your%20site." target="_blank" rel="noopener" data-goatcounter-click="click-whatsapp">WhatsApp us</a>
@@ -66,6 +66,17 @@ header,main,footer{position:relative;z-index:1}
 (function(){var t=document.getElementById("tc"),s=performance.now(),p=function(n){return(n<10?"0":"")+n};
 function f(){var e=(performance.now()-s)/1000,fr=Math.floor(e*25)%25,sec=Math.floor(e)%60,m=Math.floor(e/60)%60,h=Math.floor(e/3600);t.textContent=p(h)+":"+p(m)+":"+p(sec)+":"+p(fr);requestAnimationFrame(f)}
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)f()})();
+</script>
+<script>
+(function(){var N=268,FPS=60,cv=document.getElementById("cam"),cx=cv.getContext("2d"),imgs=new Array(N),ready=0,
+reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function src(i){return "seq/f"+String(i+1).padStart(3,"0")+".webp"}
+function draw(i){var im=imgs[i];if(im&&im.complete&&im.naturalWidth){cx.fillStyle="#fff";cx.fillRect(0,0,1600,1200);cx.drawImage(im,0,0)}}
+var first=new Image();first.onload=function(){imgs[0]=first;draw(0);if(!reduce)loadRest()};first.src=src(0);
+function loadRest(){for(var i=1;i<N;i++)(function(i){var im=new Image();im.decoding="async";im.onload=function(){imgs[i]=im;if(++ready===N-1)play()};im.src=src(i)})(i)}
+function play(){var t0=performance.now(),L=2*(N-1);
+(function tick(now){var k=Math.floor((now-t0)/1000*FPS)%L,i=k<N?k:L-k;draw(i);requestAnimationFrame(tick)})(t0)}
+})();
 </script>
 <script data-goatcounter="https://champcrew.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
