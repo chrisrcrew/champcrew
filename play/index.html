@@ -3260,7 +3260,7 @@ nameIn.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'En
 $('#fWa').addEventListener('click', () => track('game-whatsapp', 'WhatsApp tap from full time'));
 $('#fShare').onclick = async () => {
   track('game-share', 'Share tapped');
-  const url = /^https?:/.test(location.href) ? location.href.split('#')[0] : '';
+  const url = 'https://champcrew.in/';
   const g = game.score[0];
   const text = `I scored ${g} goal${g === 1 ? '' : 's'} in Champion Footballer. Can you beat me?`;
   try {
